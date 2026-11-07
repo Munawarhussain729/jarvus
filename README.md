@@ -87,6 +87,14 @@ Everything is env-driven (`JARVUS_*`, see `.env.example`): LLM URL/model/ctx/thi
 - If you run the HTTP server beyond localhost, set `JARVUS_SERVER_TOKEN` and keep it behind a firewall/VPN. `"confirm": true` on a request pre-approves HIGH-risk tools.
 - Every tool call is audit-logged with args and outcome.
 
+## Optional: Devin integration
+
+If you have the [Devin CLI](https://devin.ai) installed and logged in, Jarvus can dispatch prompts to Devin sessions (`devin_project`, `devin_projects`, `devin_send` tools). It simply shells out to your own `devin` binary - no API key is stored or needed by Jarvus. If `devin` isn't installed the tools just report an error; everything else works unchanged. Optionally seed projects with `JARVUS_DEVIN_PROJECTS="name=/abs/path,other=/abs/path2"`.
+
+## Contributing & security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately per [SECURITY.md](SECURITY.md).
+
 ## Tests
 
 ```bash
